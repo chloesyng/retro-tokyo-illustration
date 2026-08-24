@@ -1,41 +1,37 @@
 # retro-tokyo-illustration
 
-A [Claude Skill](https://github.com/chloesyng/retro-tokyo-illustration/blob/main/retro-tokyo-illustration/SKILL.md) that generates new artwork, or restyles an existing photo (or one object in it), into a retro Tokyo illustration style — colored pencil, gouache, watercolor, and risograph textures, warm muted palettes, nostalgic Japanese street/everyday-object subject matter. Powered by Google's Gemini 2.5 Flash Image model.
+A Claude Skill that turns a photo (or just one object in a photo) into a retro Tokyo illustration style — colored pencil, gouache, watercolor, riso print textures. Or skip the photo entirely and just describe something to draw. Runs on Gemini 2.5 Flash Image.
 
-## What's here
+## What's in here
 
-- [`retro-tokyo-illustration/SKILL.md`](retro-tokyo-illustration/SKILL.md) — the skill definition, for use with Claude
-- [`retro-tokyo-illustration/scripts/generate_in_style.py`](retro-tokyo-illustration/scripts/generate_in_style.py) — the script that actually calls the Gemini API
-- [`retro-tokyo-illustration/assets/`](retro-tokyo-illustration/assets/) — 9 bundled reference images that define the style
+- [`retro-tokyo-illustration/SKILL.md`](retro-tokyo-illustration/SKILL.md) — the skill itself
+- [`retro-tokyo-illustration/scripts/generate_in_style.py`](retro-tokyo-illustration/scripts/generate_in_style.py) — calls the Gemini API
+- [`retro-tokyo-illustration/assets/`](retro-tokyo-illustration/assets/) — the 9 reference images that define the style
 
 ## Setup
 
-This skill calls the Gemini API, which is billed separately from any Google/Gemini consumer subscription — you'll need your own API key and billing enabled, even if you already pay for something like Gemini Advanced.
+You'll need your own Gemini API key. Having a Gemini or ChatGPT subscription doesn't cover this — API usage is billed separately.
 
-1. **Get an API key** at https://aistudio.google.com/apikey
-2. **Enable billing** on that Google account/project — the image-generation model has no free tier (text-only Gemini models do, but not this one). Cost is pay-as-you-go, roughly **$0.04 per generated image**, no subscription.
-3. **Install dependencies**:
-   ```bash
-   pip install google-genai pillow
-   ```
-4. **Set your key** (add to your shell profile, e.g. `~/.zshrc`, so it's there every session):
+1. Grab a key at https://aistudio.google.com/apikey
+2. Turn on billing for that account/project. Image generation isn't on the free tier (text-only Gemini models are, this one isn't). It's cheap though — about $0.04 per image, no subscription.
+3. `pip install google-genai pillow`
+4. Set your key somewhere it sticks around:
    ```bash
    echo 'export GEMINI_API_KEY=your-key-here' >> ~/.zshrc
    source ~/.zshrc
    ```
-
-   Never commit your key or paste it anywhere public — it's meant to stay only in your local shell environment.
+   Don't commit this key anywhere, obviously.
 
 ## Usage
 
-Generate new artwork from a text description:
+Draw something new:
 ```bash
 python retro-tokyo-illustration/scripts/generate_in_style.py \
   --instruction "a dragon flying over a neon-lit city at night" \
   --output dragon.png
 ```
 
-Restyle an existing photo:
+Restyle a photo:
 ```bash
 python retro-tokyo-illustration/scripts/generate_in_style.py \
   --source photo.jpg \
@@ -43,4 +39,4 @@ python retro-tokyo-illustration/scripts/generate_in_style.py \
   --output photo_styled.png
 ```
 
-See [`SKILL.md`](retro-tokyo-illustration/SKILL.md) for the full workflow, including how to restyle just one object in a photo.
+Restyling just one object, or other edge cases, are covered in [`SKILL.md`](retro-tokyo-illustration/SKILL.md).
